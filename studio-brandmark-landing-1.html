@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio Brandmark — Brand Starter Package</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#141311;
+    --panel:#1c1a17;
+    --gold:#c99b3f;
+    --gold-soft:#e8c674;
+    --paper:#f4efe4;
+    --line: rgba(244,239,228,0.12);
+    --line-soft: rgba(20,19,17,0.12);
+    --good:#4f8f6c;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink); color:var(--paper); font-family:'Inter',sans-serif;
+    line-height:1.55; -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  .wrap{max-width:1040px; margin:0 auto; padding:0 28px;}
+
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:26px 28px; max-width:1040px; margin:0 auto;
+  }
+  .mark{font-family:'Fraunces',serif; font-weight:600; font-size:20px; letter-spacing:-0.02em;}
+  .mark span{color:var(--gold-soft);}
+  nav a.cta{
+    font-size:13px; text-transform:uppercase; letter-spacing:0.08em; font-weight:600;
+    border:1px solid var(--gold); color:var(--gold-soft); padding:10px 20px; border-radius:2px;
+    text-decoration:none; transition:background .2s ease, color .2s ease;
+  }
+  nav a.cta:hover{background:var(--gold); color:var(--ink);}
+
+  /* HERO */
+  .hero{
+    padding:70px 0 90px; text-align:center; position:relative;
+  }
+  .hero::before{
+    content:""; position:absolute; top:-80px; left:50%; transform:translateX(-50%);
+    width:600px; height:400px; background:radial-gradient(ellipse at center, rgba(201,155,63,0.14) 0%, transparent 70%);
+    pointer-events:none;
+  }
+  .eyebrow{
+    font-size:12.5px; text-transform:uppercase; letter-spacing:0.18em; color:var(--gold);
+    font-weight:600; margin-bottom:20px; display:block;
+  }
+  h1{
+    font-family:'Fraunces',serif; font-weight:500; font-size:clamp(32px,5.6vw,58px);
+    line-height:1.1; letter-spacing:-0.01em; margin:0 auto 22px; max-width:16ch;
+    color:var(--gold-soft);
+  }
+  .hero p.lede{font-size:17px; max-width:44ch; margin:0 auto 34px; color:rgba(244,239,228,0.7);}
+  .btn-primary{
+    background:var(--gold); color:var(--ink); text-decoration:none;
+    padding:16px 32px; border-radius:2px; font-size:14.5px; font-weight:700;
+    display:inline-block; transition:transform .18s ease, background .18s ease;
+    letter-spacing:0.02em;
+  }
+  .btn-primary:hover{background:var(--gold-soft); transform:translateY(-1px);}
+  .price-note{font-size:13px; color:rgba(244,239,228,0.5); margin-top:14px;}
+
+  .rule{border-top:1px solid var(--line); margin:0;}
+
+  /* INCLUDED */
+  .included{padding:80px 0;}
+  .section-head{margin-bottom:44px; max-width:52ch;}
+  .section-head .eyebrow{margin-bottom:12px;}
+  .section-head h2{font-family:'Fraunces',serif; font-weight:500; font-size:clamp(26px,3.4vw,34px); letter-spacing:-0.01em; color:var(--paper);}
+  .grid-3{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+  .item{background:var(--ink); padding:32px 26px;}
+  .item .num{font-family:'Fraunces',serif; font-style:italic; color:var(--gold); font-size:15px; display:block; margin-bottom:14px;}
+  .item h3{font-size:16px; font-weight:600; margin-bottom:8px; color:var(--paper);}
+  .item p{font-size:14.5px; color:rgba(244,239,228,0.62);}
+
+  /* PROCESS */
+  .process{padding:80px 0; background:var(--panel);}
+  .steps{display:flex; flex-direction:column; margin-top:10px;}
+  .step{
+    display:grid; grid-template-columns:56px 1fr auto; align-items:center; gap:20px;
+    padding:22px 0; border-top:1px solid var(--line);
+  }
+  .step:last-child{border-bottom:1px solid var(--line);}
+  .step .day{font-family:'Fraunces',serif; font-style:italic; color:var(--gold); font-size:22px;}
+  .step h4{font-size:16px; font-weight:600; margin-bottom:4px; color:var(--paper);}
+  .step p{font-size:13.5px; color:rgba(244,239,228,0.55);}
+  .step .tag{font-size:12px; text-transform:uppercase; letter-spacing:0.06em; color:rgba(244,239,228,0.4); white-space:nowrap;}
+
+  /* CHECKOUT */
+  .checkout-section{padding:90px 0;}
+  .checkout-card{
+    max-width:520px; margin:0 auto; background:var(--panel); border:1px solid var(--line);
+    border-radius:6px; padding:38px 32px; position:relative;
+  }
+  .badge{
+    position:absolute; top:-14px; left:50%; transform:translateX(-50%);
+    background:var(--gold); color:var(--ink); font-size:11.5px; letter-spacing:0.08em;
+    text-transform:uppercase; padding:6px 18px; border-radius:20px; font-weight:700;
+  }
+  .checkout-card h3{font-family:'Fraunces',serif; font-size:22px; font-weight:500; margin-bottom:4px; text-align:center; color:var(--gold-soft);}
+  .checkout-card .amt{font-family:'Fraunces',serif; font-size:44px; font-weight:500; text-align:center; margin:10px 0 4px; color:var(--paper);}
+  .checkout-card .amt sup{font-size:18px; vertical-align:6px;}
+  .checkout-card .sub{font-size:13px; color:rgba(244,239,228,0.5); text-align:center; margin-bottom:28px;}
+
+  label{display:block; font-size:13px; font-weight:500; margin-bottom:6px; margin-top:16px; color:rgba(244,239,228,0.8);}
+  label:first-of-type{margin-top:0;}
+  input, textarea{
+    width:100%; border:1px solid var(--line); border-radius:3px; padding:12px 13px;
+    font-family:'Inter'; font-size:14.5px; background:var(--ink); color:var(--paper);
+  }
+  textarea{resize:vertical; min-height:70px;}
+  input::placeholder, textarea::placeholder{color:rgba(244,239,228,0.35);}
+  input:focus, textarea:focus{outline:none; border-color:var(--gold);}
+
+  .btn{
+    width:100%; background:var(--gold); color:var(--ink); border:none; border-radius:3px;
+    padding:15px; font-size:14.5px; font-weight:700; margin-top:24px; cursor:pointer;
+    font-family:'Inter'; transition:background .18s ease;
+  }
+  .btn:hover{background:var(--gold-soft);}
+  .btn:disabled{opacity:0.4; cursor:not-allowed;}
+  .btn-outline{background:transparent; color:var(--paper); border:1.5px solid var(--line);}
+  .btn-outline:hover{background:var(--line); color:var(--paper);}
+
+  .bank-details{
+    background:var(--ink); border:1px dashed var(--gold); border-radius:4px; padding:20px; margin:20px 0;
+  }
+  .bank-row{display:flex; justify-content:space-between; padding:8px 0; font-size:14px; border-bottom:1px solid var(--line);}
+  .bank-row:last-child{border-bottom:none;}
+  .bank-row .k{color:rgba(244,239,228,0.5);}
+  .bank-row .v{font-weight:600; color:var(--gold-soft);}
+  .ref-highlight{
+    background:var(--gold); color:var(--ink); border-radius:3px; padding:12px 16px;
+    text-align:center; margin:16px 0; font-family:'Fraunces',serif; font-size:20px; letter-spacing:0.02em;
+  }
+  .ref-highlight .lbl{font-family:'Inter'; font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:rgba(20,19,17,0.65); display:block; margin-bottom:4px; font-weight:700;}
+  .note{font-size:13px; color:rgba(244,239,228,0.5); line-height:1.6;}
+  .step-hidden{display:none;}
+  .confirm-box{display:flex; align-items:flex-start; gap:10px; margin-top:22px; font-size:13.5px; color:rgba(244,239,228,0.8);}
+  .confirm-box input[type=checkbox]{width:auto; margin-top:2px;}
+
+  .success{text-align:center; padding:10px 0;}
+  .success .icon{
+    width:52px; height:52px; border-radius:50%; background:var(--good); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:26px; margin:0 auto 18px;
+  }
+  .success h2{font-family:'Fraunces',serif; font-weight:500; font-size:22px; margin-bottom:10px; color:var(--gold-soft);}
+  .success p{font-size:14px; color:rgba(244,239,228,0.65); max-width:38ch; margin:0 auto 6px;}
+
+  footer{padding:40px 28px; text-align:center; font-size:13px; color:rgba(244,239,228,0.4);}
+
+  @media (max-width:760px){
+    .grid-3{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="mark">Studio <span>Brandmark</span></div>
+  <a class="cta" href="#checkout">Get started</a>
+</nav>
+
+<header class="wrap hero">
+  <span class="eyebrow">Logo & Brand Identity</span>
+  <h1>Look like the business you're becoming.</h1>
+  <p class="lede">One custom logo concept. Unlimited revisions. Every file you'll ever need. Delivered in 4 days.</p>
+  <a class="btn-primary" href="#checkout">Start my logo — R 3,250</a>
+  <div class="price-note">Unlimited revisions · 4-day delivery · EFT payment</div>
+</header>
+
+<div class="rule"></div>
+
+<section class="included wrap">
+  <div class="section-head">
+    <span class="eyebrow">What's included</span>
+    <h2>Everything you need to put a logo to work — nothing you don't.</h2>
+  </div>
+  <div class="grid-3">
+    <div class="item">
+      <span class="num">01</span>
+      <h3>One logo concept</h3>
+      <p>A single, considered direction rather than a wall of options to sift through — refined with you until it's right.</p>
+    </div>
+    <div class="item">
+      <span class="num">02</span>
+      <h3>Unlimited revisions</h3>
+      <p>Adjust colors, spacing, or type until the mark feels like yours. No extra charge, no revision limit.</p>
+    </div>
+    <div class="item">
+      <span class="num">03</span>
+      <h3>Every file you need</h3>
+      <p>Vector source files plus high-resolution JPEG and PNG — ready for your website, packaging, or print.</p>
+    </div>
+  </div>
+</section>
+
+<section class="process">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">How it works</span>
+      <h2>Four days, start to finish.</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="day">01</span>
+        <div><h4>Tell us about your brand</h4><p>A short brief on your business, audience, and the feeling you want your mark to carry.</p></div>
+        <span class="tag">Day 1</span>
+      </div>
+      <div class="step">
+        <span class="day">02</span>
+        <div><h4>Concept development</h4><p>Your designer builds out a considered logo direction based on your brief.</p></div>
+        <span class="tag">Days 2–3</span>
+      </div>
+      <div class="step">
+        <span class="day">03</span>
+        <div><h4>Refine together</h4><p>Review the concept and request any changes — revisions are unlimited.</p></div>
+        <span class="tag">Day 3</span>
+      </div>
+      <div class="step">
+        <span class="day">04</span>
+        <div><h4>Receive your files</h4><p>Final vector, JPEG, and PNG files delivered, ready to use anywhere.</p></div>
+        <span class="tag">Day 4</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="checkout-section wrap" id="checkout">
+
+  <!-- STEP 1 -->
+  <div class="checkout-card" id="step1">
+    <span class="badge">Brand Starter Package</span>
+    <h3>Tell us about your project</h3>
+    <div class="amt"><sup>R</sup>3,250</div>
+    <div class="sub">One-time · 4-day delivery</div>
+
+    <label>Your name</label>
+    <input type="text" id="clientName" placeholder="Jane Dlamini">
+    <label>Business / brand name</label>
+    <input type="text" id="bizName" placeholder="e.g. Kraft Coffee Bar">
+    <label>Email or WhatsApp number</label>
+    <input type="text" id="contact" placeholder="For sending your proof of payment & files">
+    <label>Style preferences (optional)</label>
+    <textarea id="style" placeholder="e.g. minimalist, warm colors, playful"></textarea>
+
+    <button class="btn" id="toStep2" disabled>Continue to payment</button>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="checkout-card step-hidden" id="step2">
+    <span class="badge">Step 2 of 2</span>
+    <h3>Pay via EFT</h3>
+    <p class="sub">Transfer the amount below, then confirm once it's done.</p>
+
+    <div class="ref-highlight">
+      <span class="lbl">Your payment reference</span>
+      <span id="refCode">—</span>
+    </div>
+
+    <div class="bank-details">
+      <div class="bank-row"><span class="k">Account name</span><span class="v">Mr KF Mafoko</span></div>
+      <div class="bank-row"><span class="k">Bank</span><span class="v">Capitec</span></div>
+      <div class="bank-row"><span class="k">Account number</span><span class="v">2430949357</span></div>
+      <div class="bank-row"><span class="k">Branch code</span><span class="v">470010</span></div>
+      <div class="bank-row"><span class="k">Amount</span><span class="v">R 3,250.00</span></div>
+    </div>
+
+    <p class="note">Use the reference code above so we can match your payment quickly. Once paid, send your proof of payment via WhatsApp or email for the fastest start.</p>
+
+    <div class="confirm-box">
+      <input type="checkbox" id="paidCheck">
+      <label for="paidCheck" style="margin:0; font-weight:400;">I've completed the EFT payment and will send proof of payment</label>
+    </div>
+
+    <button class="btn" id="confirmBtn" disabled>Confirm my order</button>
+    <button class="btn btn-outline" id="backBtn" style="margin-top:10px;">Back</button>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="checkout-card step-hidden" id="step3">
+    <div class="success">
+      <div class="icon">✓</div>
+      <h2>Order received!</h2>
+      <p>We've saved your project details. Please send your proof of payment referencing <strong id="refCode2"></strong> so we can confirm and get started right away.</p>
+      <p>Turnaround begins the moment payment is confirmed — expect your first concept within 4 days.</p>
+    </div>
+  </div>
+
+</section>
+
+<footer>Studio Brandmark — Logo & Brand Identity Design</footer>
+
+<script>
+  const step1 = document.getElementById('step1');
+  const step2 = document.getElementById('step2');
+  const step3 = document.getElementById('step3');
+  const toStep2 = document.getElementById('toStep2');
+  const backBtn = document.getElementById('backBtn');
+  const confirmBtn = document.getElementById('confirmBtn');
+  const paidCheck = document.getElementById('paidCheck');
+  const refCode = document.getElementById('refCode');
+  const refCode2 = document.getElementById('refCode2');
+
+  const nameInput = document.getElementById('clientName');
+  const bizInput = document.getElementById('bizName');
+  const contactInput = document.getElementById('contact');
+
+  function checkStep1(){
+    toStep2.disabled = !(nameInput.value.trim() && bizInput.value.trim() && contactInput.value.trim());
+  }
+  [nameInput, bizInput, contactInput].forEach(el => el.addEventListener('input', checkStep1));
+
+  let currentRef = '';
+  function generateRef(bizName){
+    const clean = (bizName || 'ORD').replace(/[^a-zA-Z]/g,'').toUpperCase().slice(0,4) || 'ORD';
+    const num = Math.floor(1000 + Math.random()*9000);
+    return `SB-${clean}-${num}`;
+  }
+
+  toStep2.addEventListener('click', () => {
+    currentRef = generateRef(bizInput.value);
+    refCode.textContent = currentRef;
+    step1.classList.add('step-hidden');
+    step2.classList.remove('step-hidden');
+  });
+
+  backBtn.addEventListener('click', () => {
+    step2.classList.add('step-hidden');
+    step1.classList.remove('step-hidden');
+  });
+
+  paidCheck.addEventListener('change', () => {
+    confirmBtn.disabled = !paidCheck.checked;
+  });
+
+  confirmBtn.addEventListener('click', async () => {
+    const order = {
+      clientName: nameInput.value.trim(),
+      bizName: bizInput.value.trim(),
+      contact: contactInput.value.trim(),
+      style: document.getElementById('style').value.trim(),
+      amount: 3250,
+      ref: currentRef,
+      submittedAt: new Date().toISOString(),
+      status: 'awaiting_confirmation'
+    };
+    try {
+      await window.storage.set(`order:${currentRef}`, JSON.stringify(order), true);
+    } catch (e) {
+      console.error('Could not save order', e);
+    }
+    refCode2.textContent = currentRef;
+    step2.classList.add('step-hidden');
+    step3.classList.remove('step-hidden');
+  });
+</script>
+
+</body>
+</html>
